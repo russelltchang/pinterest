@@ -94,10 +94,15 @@ app.get('/allpins', (req, res) => {
     });
 });
 
-app.get('/mypins', (req, res)=>{
-    Image.find({'img.user':req.user.username}, function(err, docs) {
-        res.send(docs);
-    }); 
+app.get('/mypins', (req, res) => {
+    Image.find({'img.user': req.user.username}, function(err, docs) {
+        if (err) {
+            console.log(err);
+            return res.status(500).json({ error: 'Database error' });
+        }
+
+        res.json(docs || []);
+    });
 });
 
 app.post('/like', (req, res)=>{
