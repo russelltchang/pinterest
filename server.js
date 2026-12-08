@@ -83,9 +83,14 @@ app.get('/getusername', (req, res)=>{
     res.send(req.user.username);
 });
 
-app.get('/allpins', (req, res)=>{
-    Image.find(function(err, images) {
-        res.send(images);
+app.get('/allpins', (req, res) => {
+    Image.find({}, function(err, images) {
+        if (err) {
+            console.log(err);
+            return res.status(500).json({ error: 'Database error' });
+        }
+
+        res.json(images || []);
     });
 });
 
