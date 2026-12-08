@@ -67,16 +67,28 @@ app.get('/isAuthenticated', (req, res)=>{
     req.isAuthenticated() ? res.send(true) : res.send(false);
 });
 
-app.post('/upload', upload.single('image'), (req, res)=>{
+app.post('/upload', upload.single('image'), (req, res) => {
+    if (!req.file) {
+        return res.status(400).send('No image uploaded');
+    }
+
     var imageInstance = new Image();
     imageInstance.img.data = fs.readFileSync(req.file.path);
-    imageInstance.img.contentType = 'image/png';
+    imageInstance.img.contentType = req.file.mimetype;
     imageInstance.img.user = req.user.username;
     imageInstance.img.desc = req.body.description;
     imageInstance.img.star = false;
     imageInstance.img.likes = 0;
     imageInstance.img.userlikes = [];
-    imageInstance.save((err, product)=>{res.send('Upload successful!')});
+
+    imageInstance.save((err, product) => {
+        if (err) {
+            console.log('Upload database error:', err);
+            return res.status(500).send('Upload failed');
+        }
+
+        res.send('Upload successful!');
+    });
 });
 
 app.get('/getusername', (req, res)=>{
