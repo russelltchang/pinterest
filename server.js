@@ -33,7 +33,7 @@ app.use(express.static(__dirname + '/dist'));
 passport.use(new GitHubStrategy({
     clientID: process.env.CLIENT_ID,
     clientSecret: process.env.CLIENT_SECRET,
-    callbackURL: "https://pinterestreplica.herokuapp.com/callback" 
+    callbackURL: "https://pinterest-wxno.onrender.com/callback" 
   },
   function(accessToken, refreshToken, profile, cb) {
     if (profile) {
