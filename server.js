@@ -1,3 +1,4 @@
+require('dotenv').config();
 var express = require('express');
 var app = express();
 var fs = require('fs');
@@ -13,8 +14,15 @@ var mongoose = require('mongoose');
 var GitHubStrategy = require('passport-github').Strategy;
 var port = process.env.PORT || 3000;
 var url = process.env.MONGOLAB_URI || process.env.MONGODB_URI;
-
-app.use(session({secret: process.env.SESSIONS_SECRET, resave: false, saveUninitialized: false, store: new MongoStore({url: url})}));
+app.use(session({
+    secret: process.env.SESSIONS_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    store: new MongoStore({
+        url: url,
+        collection: 'sessions'
+    })
+}));
 app.use(passport.initialize());
 app.use(passport.session());
 app.use(cors());
