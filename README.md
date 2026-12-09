@@ -2,7 +2,7 @@
 
 Pinterest Clone is my solution to a freeCodeCamp full stack project challenge, Build a Pinterest Clone. It allows users to upload images and favorite images uploaded by other users. 
 
-See it in action: [Link text](pinterest-wxno.onrender.com/)
+See it in action: [pinterest-wxno.onrender.com/]
 
 ## Required user stories:
 * As an unauthenticated user, I can login with GitHub.
